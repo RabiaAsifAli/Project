@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-main: #fff7f0;
+    --bg-soft: #ffe6d8;
+    --ink-main: #2b2b2b;
+    --surface-main: rgba(255, 255, 255, 0.9);
+  }
+
+  .dark {
+    --bg-main: #0f172a;
+    --bg-soft: #111827;
+    --ink-main: #f8fafc;
+    --surface-main: rgba(30, 41, 59, 0.88);
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply antialiased transition-all duration-300;
+    color: var(--ink-main);
+    background:
+      radial-gradient(circle at 8% 8%, rgba(249, 115, 69, 0.24), transparent 38%),
+      radial-gradient(circle at 92% 14%, rgba(15, 118, 110, 0.18), transparent 34%),
+      radial-gradient(circle at 70% 86%, rgba(251, 146, 60, 0.14), transparent 34%),
+      linear-gradient(180deg, var(--bg-main), var(--bg-soft));
+    font-family: "Outfit", "Poppins", "Segoe UI", sans-serif;
+  }
+
+  body.dark {
+    background:
+      radial-gradient(circle at 8% 8%, rgba(249, 115, 69, 0.16), transparent 42%),
+      radial-gradient(circle at 92% 14%, rgba(15, 118, 110, 0.14), transparent 40%),
+      radial-gradient(circle at 70% 86%, rgba(56, 189, 248, 0.08), transparent 36%),
+      linear-gradient(180deg, var(--bg-main), var(--bg-soft));
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+    letter-spacing: 0.01em;
+  }
+
+  button {
+    @apply transition-all duration-300;
+  }
+}
+
+@layer components {
+  .app-container {
+    @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .card {
+    @apply rounded-[1.7rem] border border-white/70 p-6 shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-xl dark:border-slate-700/70;
+    background: var(--surface-main);
+    backdrop-filter: blur(4px);
+  }
+
+  .btn-primary {
+    @apply inline-flex min-h-[46px] items-center justify-center rounded-2xl bg-brand-600 px-6 py-3 text-sm font-semibold tracking-wide text-white shadow-sm transition duration-300 hover:-translate-y-0.5 hover:bg-brand-700 hover:shadow-glow;
+  }
+
+  .btn-secondary {
+    @apply inline-flex min-h-[46px] items-center justify-center rounded-2xl border border-slate-300/90 bg-white/80 px-6 py-3 text-sm font-semibold text-slate-700 transition duration-300 hover:-translate-y-0.5 hover:border-accent-500 hover:bg-white dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800;
+  }
+
+  .input {
+    @apply w-full rounded-2xl border border-slate-300/90 bg-white/95 px-4 py-3.5 outline-none transition duration-300 focus:border-brand-500 focus:shadow-[0_0_0_3px_rgba(249,115,69,0.16)] dark:border-slate-700 dark:bg-slate-900;
+  }
+
+  .section-shell {
+    @apply w-full py-16;
+  }
+
+  .glass-nav {
+    @apply border-b border-white/50 bg-white/70 backdrop-blur-xl shadow-lg dark:border-slate-700/50 dark:bg-slate-900/60;
+  }
+
+  .btn-row {
+    @apply flex flex-wrap items-center gap-3;
+  }
+
+  .btn-stack {
+    @apply grid gap-3 sm:grid-cols-2;
+  }
+}
